@@ -102,10 +102,5 @@ To update:
 
 ## Help wanted!
 
- - If there are any issues, or this package doesn't do everything you want it to, feel free to make an issue, or message me on Discord @ldash4.
- - I have not yet tested on Apple devices (though I intend to). If someone with more knowledge about OSX started this initiative though, it would be appreciated!
- - A few useful examples have yet to be created in `examples/`.
-	- Vulkan - This is implicitly tested against my own private project, but it would be good to have an example.
-	- Win32 - This should be quite easy, I just haven't had the time.
-	- DX12 - I'm not a DX12 expert, and this is one of the more complicated examples.
-	- The remaining Apple examples
+ - If there are any issues, or this package doesn't do everything you want it to, feel free to submit a PR, or message me on Discord @yakvi. Be advised that occasionally I tend to disappear from online life.
+ - A few useful examples have yet to be created in `examples/`. See the table above.
