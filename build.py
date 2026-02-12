@@ -17,14 +17,14 @@ import random
 # @CONFIGURE: Must be key into below table
 # Note that the backend files and examples may also have to be updated, if you use these.
 git_heads = {
-	"imgui": "v1.91.9b-docking",
-	"dear_bindings": "b8e5511",
+	"imgui": "v1.92.4-docking",
+	"dear_bindings": "2b12a29",
 }
 
 # Note - tested with Odin version `dev-2025-01`
 
 # @CONFIGURE: Elements must be keys into below table
-wanted_backends = ["sdl3", "sdlrenderer3"]
+wanted_backends = ["sdl3", "sdlrenderer3", "metal", "opengl3"]
 # Supported means that an impl bindings file exists, and that it has been tested.
 # Some backends (like dx12, win32) have bindings but not been tested.
 backends = {

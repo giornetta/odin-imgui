@@ -1,10 +1,13 @@
 # Odin ImGui
 
-## Notice [Fork]
+## Notice [Fork heritage] 
 
-This is a fork of [Nadako's Odin Imgui](https://gitlab.com/nadako/odin-imgui), which is itself a fork of [L4's Odin Imgui](https://gitlab.com/L-4/odin-imgui).
+This is a derivative work based on the past maintainers: 
+* [W3LF fork](https://github.com/giornetta/odin-imgui)
+* [Nadako](https://gitlab.com/nadako/odin-imgui)
+* [L4](https://gitlab.com/L-4/odin-imgui) (original author).
 
-This adds support for SDL3 using `sdl3.Renderer`, which is currently lacking from both other versions of the repository.
+Initial objective of this fork was to upgrade the Dear Imgui to v1.92.X (major update with many breaking changes), as well as adding more examples for SDL3 and Metal.
 
 ## Generated Dear ImGui bindings using dear_bindings
 
@@ -80,10 +83,10 @@ It seems likely to me that SDL3, and maybe Android will exist in vendor in the f
 | OpenGL 2       |      No      |     No      |                                                                      |
 | OpenGL 3       |     Yes      |     Yes     |                                                                      |
 | OSX            |     Yes      |     No      |                                                                      |
-| SDL 2          |     Yes      |     Yes     |                                                                      |
-| SDL 3          |     Yes      |     No      |                                    								     |
+| SDL 2          |     Yes      |     Yes     | Examples using DirectX11, Metal, OpenGL3, SDLRenderer2               |
+| SDL 3          |     Yes      |     Yes     | Examples using Metal, OpenGL3, SDLRenderer3 								     |
 | SDL_Renderer 2 |     Yes      |     Yes     | Has example, but Odin vendor library lacks required version (2.0.18) |
-| SDL_Renderer 3 |     Yes      |     No      |                                     								 |
+| SDL_Renderer 3 |     Yes      |     Yes     |                                     								 |
 | Vulkan         |     Yes      |     No      | Tested in my own engine, but no example yet due to size              |
 | WebGPU         |     Yes      |     Yes     | Browser/JS not supported, would require some emscripten workaround   |
 | win32          |     Yes      |     No      | Bindings created, but not tested                                     |
@@ -99,10 +102,5 @@ To update:
 
 ## Help wanted!
 
- - If there are any issues, or this package doesn't do everything you want it to, feel free to make an issue, or message me on Discord @ldash4.
- - I have not yet tested on Apple devices (though I intend to). If someone with more knowledge about OSX started this initiative though, it would be appreciated!
- - A few useful examples have yet to be created in `examples/`.
-	- Vulkan - This is implicitly tested against my own private project, but it would be good to have an example.
-	- Win32 - This should be quite easy, I just haven't had the time.
-	- DX12 - I'm not a DX12 expert, and this is one of the more complicated examples.
-	- The remaining Apple examples
+ - If there are any issues, or this package doesn't do everything you want it to, feel free to submit a PR, or message me on Discord @yakvi. Be advised that occasionally I tend to disappear from online life.
+ - A few useful examples have yet to be created in `examples/`. See the table above.

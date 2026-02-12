@@ -137,6 +137,10 @@ _imgui_prefixes = [
 	"Im",
 ]
 
+_imgui_suffixes = [
+	"_im", #Ex: stbrp_node_im	
+]
+
 _imgui_namespaced_prefixes = [
 	["ImVector_", "Vector"],
 	["ImGuiStorage_", "Storage"],
@@ -151,6 +155,10 @@ def strip_imgui_branding(name: str) -> str:
 	for prefix in _imgui_prefixes:
 		if name.startswith(prefix):
 			return name.removeprefix(prefix)
+		
+	for suffix in _imgui_suffixes:
+		if name.endswith(suffix):
+			return name.removesuffix(suffix)
 
 	return name
 
@@ -249,17 +257,14 @@ def try_convert_enum_literal(name: str) -> str:
 
 	return name.replace("_", ".", 1)
 
-IM_DRAWLIST_TEX_LINES_WIDTH_MAX = 63
-IM_UNICODE_CODEPOINT_MAX = 0xFFFF
-
 _imgui_bounds_value_overrides = {
 	# The original value had to be removed (search for it to see why). Luckily this is equivalent
 	"ImGuiKey_KeysData_SIZE": "Key.COUNT",
 	# These are all resolvable using the data we have, but doing this for now.
 	# TODO: These can be evaluated with varying levels of effort
 	"32+1": "33",
-	"IM_DRAWLIST_TEX_LINES_WIDTH_MAX+1": str(int(IM_DRAWLIST_TEX_LINES_WIDTH_MAX+1)),
-	"(IM_UNICODE_CODEPOINT_MAX +1)/8192/8": str(int((IM_UNICODE_CODEPOINT_MAX +1)/8192/8)),
+	"IM_DRAWLIST_TEX_LINES_WIDTH_MAX+1": "DRAWLIST_TEX_LINES_WIDTH_MAX+1",
+	"(IM_UNICODE_CODEPOINT_MAX +1)/8192/8": "(UNICODE_CODEPOINT_MAX+1)/8192/8",
 }
 
 # Get array count for name. If not array, returns None
@@ -347,7 +352,6 @@ import "core:c"
 import "core:c/libc"
 _ :: libc
 
-when ODIN_OS == .Linux || ODIN_OS == .Darwin { @(require) foreign import stdcpp { "system:c++" } }
 when      ODIN_OS == .Windows { when ODIN_ARCH == .amd64 { foreign import lib "imgui_windows_x64.lib" } else { foreign import lib "imgui_windows_arm64.lib" } }
 else when ODIN_OS == .Linux   { when ODIN_ARCH == .amd64 { foreign import lib "imgui_linux_x64.a" }     else { foreign import lib "imgui_linux_arm64.a" } }
 else when ODIN_OS == .Darwin  { when ODIN_ARCH == .amd64 { foreign import lib "imgui_darwin_x64.a" }    else { foreign import lib "imgui_darwin_arm64.a" } }
@@ -436,6 +440,7 @@ _allowed_user_defines = [
 	"IMGUI_DISABLE_OBSOLETE_FUNCTIONS",
 	# "IMGUI_DISABLE_OBSOLETE_KEYIO",
 	"IMGUI_USE_WCHAR32",
+	"IMGUI_ENABLE_FREETYPE",
 ]
 
 # Things which are allowed in an #ifdef
@@ -450,6 +455,7 @@ _allowed_ifdef = [
 	"ImTextureID", # Concrete type overridden by user. Hard to deal with in Odin, so for now should not be set up by user
 	"ImDrawIdx", # Concrete type overridden by user. Hard to deal with in Odin, so for now should not be set up by user
 	"ImDrawCallback", # Concrete type overridden by user. Hard to deal with in Odin, so for now should not be set up by user
+	"IMGUI_DEBUG_HIGHLIGHT_ALL_ID_CONFLICTS", # Added in imgui 1.92.1, debug tool
 	# TODO: These were enabled to make imgui_internal.h to work, without thinking very hard about whether this was a good idea
 	"IMGUI_ENABLE_TEST_ENGINE",
 	"IMGUI_HAS_DOCK",
@@ -460,6 +466,7 @@ _allowed_ifdef = [
 	"IM_DRAWLIST_ARCFAST_TABLE_SIZE",
 	"IMGUI_ENABLE_STB_TRUETYPE",
 	"IMGUI_ENABLE_FREETYPE",
+	"IMGUI_STB_NAMESPACE", # Appeared in _ifdef after upgrading to 1.92.x
 ]
 
 _define_overrides = {
@@ -791,6 +798,7 @@ _imgui_struct_field_name_override = {
 	"LayoutType",
 	"DrawList",
 	"DockNode",
+	"FontBaked", # Added in 1.92.x
 }
 
 # These structs are defined properly if imgui_internal is included, but are
@@ -799,6 +807,9 @@ _imgui_struct_skip_if_not_imgui_internal = [
 	"ImDrawListSharedData",
 	"ImFontBuilderIO",
 	"ImGuiContext",
+	# Added in 1.92.x: 
+	"ImFontAtlasBuilder",
+	"ImFontLoader",
 ]
 
 def write_structs(file: typing.IO, structs):
@@ -961,7 +972,10 @@ _imgui_allowed_typedefs = [
 	"ImPoolIdx",
 	"ImGuiContextHookCallback",
 	"ImFileHandle",
-	"ImGuiErrorCallback"
+	"ImGuiErrorCallback",
+
+	# added in 1.92.x
+	"ImFontAtlasRectId"
 ]
 
 _imgui_typedef_overrides = {
